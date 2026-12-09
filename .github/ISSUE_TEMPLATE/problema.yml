@@ -1,0 +1,32 @@
+name: Reportar un problema
+description: Algo no funciona en el servidor (conexión, lag, un datapack, un script).
+labels: ["problema"]
+body:
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué esperabas y qué pasó en su lugar. Si hay un mensaje de error, cópialo tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Cómo se repite?
+      placeholder: |
+        1. Entré al servidor...
+        2. Hice...
+        3. Pasó...
+  - type: dropdown
+    id: cliente
+    attributes:
+      label: ¿Con qué cliente juegas?
+      options:
+        - Horizon
+        - Minecraft Java 26.3 (oficial)
+        - Otro
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "No publiques IPs, direcciones del túnel, tokens ni datos personales: este repositorio es público."

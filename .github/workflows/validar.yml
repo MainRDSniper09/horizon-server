@@ -1,0 +1,23 @@
+name: Validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: server.toml es TOML válido
+        run: python3 -c "import tomllib; tomllib.load(open('servidor/server.toml', 'rb')); print('server.toml OK')"
+
+      - name: Reglas del servidor
+        shell: pwsh
+        run: ./scripts/Validar.ps1

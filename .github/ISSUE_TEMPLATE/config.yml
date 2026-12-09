@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problemas del juego Horizon (no del servidor)
+    url: https://gitlab.com/horizon-rust/horizon/-/issues
+    about: Errores del propio Horizon (cliente o motor) se reportan al proyecto Horizon.

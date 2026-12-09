@@ -1,0 +1,19 @@
+# Del servidor solo se versiona la configuración (server.toml).
+# El mundo, las copias, los logs, la lista blanca, los operadores y los baneos se quedan en el PC.
+servidor/*
+!servidor/server.toml
+
+# Ejecutables y archivos pesados: Horizon se instala con su launcher.
+*.exe
+*.dll
+*.jar
+*.zip
+*.hzperf
+
+# Editores y sistema
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
