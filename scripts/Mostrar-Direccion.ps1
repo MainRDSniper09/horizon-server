@@ -16,11 +16,11 @@ Write-Host '=== Cómo se conectan tus amigos ===' -ForegroundColor Cyan
 Write-Host "En este PC:              localhost$sufijo"
 Write-Host "En tu misma red Wi-Fi:   $ipLocal$sufijo"
 
-$playit = Get-Process -Name 'playit*' -ErrorAction SilentlyContinue
-if ($playit) {
-    Write-Host 'Por internet (playit.gg): la dirección de tu túnel (ej. algo.joinmc.link), en https://playit.gg/account/tunnels' -ForegroundColor Green
-} else {
-    Write-Host 'Por internet: playit no está abierto. Ver README, sección "Jugar por internet".' -ForegroundColor Yellow
+switch (Get-EstadoPlayit) {
+    'Activo'      { Write-Host 'Por internet (playit.gg): la dirección de tu túnel (ej. algo.joinmc.link), en https://playit.gg/account/tunnels' -ForegroundColor Green }
+    'SinVincular' { Write-Host 'Por internet: falta vincular playit con tu cuenta (abre "Playit.gg" desde el menú Inicio).' -ForegroundColor Yellow }
+    'Detenido'    { Write-Host 'Por internet: el servicio de playit está detenido (ejecuta: playit start).' -ForegroundColor Yellow }
+    default       { Write-Host 'Por internet: playit no está instalado. Ver README, sección "Jugar por internet".' -ForegroundColor Yellow }
 }
 
 try {

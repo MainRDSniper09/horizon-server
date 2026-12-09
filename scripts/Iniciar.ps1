@@ -4,8 +4,8 @@
       .\scripts\Iniciar.ps1            # en segundo plano (puedes cerrar la ventana)
       .\scripts\Iniciar.ps1 -Consola   # en esta ventana, con la consola del servidor (Ctrl+C lo detiene)
 
-  Antes de iniciar copia los datapacks del repositorio al mundo y abre playit
-  (el túnel para jugar por internet) si está instalado. -SinTunel lo omite.
+  Antes de iniciar copia los datapacks del repositorio al mundo y revisa que el túnel
+  de playit (para jugar por internet) esté activo. -SinTunel omite esa revisión.
 #>
 param([switch] $Consola, [switch] $SinTunel)
 . "$PSScriptRoot\_comun.ps1"

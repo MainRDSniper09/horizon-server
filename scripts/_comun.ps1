@@ -61,21 +61,27 @@ function Get-ValorToml {
     return $linea.Groups['v'].Value
 }
 
-function Get-Playit {
-    <# Ruta de playit.exe (el túnel para jugar por internet), o $null si no está instalado. #>
-    $comando = Get-Command playit -ErrorAction SilentlyContinue
-    if ($comando) { return $comando.Source }
-    Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages') -Directory -Filter 'DevelopedMethods.playit*' -ErrorAction SilentlyContinue |
-        ForEach-Object { Join-Path $_.FullName 'playit.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+$DirPlayit = if ($env:ProgramFiles) { Join-Path $env:ProgramFiles 'playit_gg\bin' } else { $null }
+
+function Get-EstadoPlayit {
+    <# Estado del túnel playit.gg: NoInstalado, Detenido, SinVincular o Activo.
+       playit se instala con el MSI oficial (https://playit.gg/download): deja el servicio
+       de Windows 'playitd', que mantiene el túnel aunque no haya ninguna ventana abierta. #>
+    $servicio = Get-Service -Name 'playitd' -ErrorAction SilentlyContinue
+    if (-not $servicio) { return 'NoInstalado' }
+    if ($servicio.Status -ne 'Running') { return 'Detenido' }
+    $estado = (& (Join-Path $DirPlayit 'playit.exe') status 2>&1) -join "`n"
+    if ($estado -match 'Secret configured:\s*false') { return 'SinVincular' }
+    return 'Activo'
 }
 
 function Start-Playit {
-    <# Abre playit si está instalado y no está corriendo. #>
-    if (Get-Process -Name 'playit*' -ErrorAction SilentlyContinue) { return }
-    $playit = Get-Playit
-    if ($playit) {
-        Start-Process $playit
-        Write-Host '  playit abierto (túnel para jugar por internet).'
+    <# Revisa que el túnel esté listo; si falta vincular la cuenta, abre la ventana de playit. #>
+    switch (Get-EstadoPlayit) {
+        'NoInstalado' { Write-Host '  playit no está instalado: no se podrá jugar por internet (ver README).' -ForegroundColor Yellow }
+        'Detenido'    { & (Join-Path $DirPlayit 'playit.exe') start | Out-Null; Write-Host '  túnel playit iniciado.' }
+        'SinVincular' { Start-Process (Join-Path $DirPlayit 'playit-gui.exe'); Write-Host '  playit abierto: vincula tu cuenta para activar el túnel.' -ForegroundColor Yellow }
+        'Activo'      { Write-Host '  túnel playit activo.' }
     }
 }
 

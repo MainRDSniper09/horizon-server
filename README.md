@@ -23,7 +23,7 @@ Para entrar necesitas una cuenta de Minecraft válida, porque el servidor verifi
 - Windows 10/11.
 - Minecraft Java Edition 26.3, jugado una vez desde el launcher oficial.
 - [Horizon Launcher](https://playhorizon.dev), con el juego abierto al menos una vez. El servidor usa el `horizon-server.exe` de la versión que tenga seleccionada el launcher. Así, **cuando el launcher se actualiza, el servidor también** (solo hay que reiniciarlo).
-- [playit.gg](https://playit.gg), para jugar por internet: `winget install DevelopedMethods.playit`.
+- [playit.gg](https://playit.gg/download), para jugar por internet (ver [Jugar por internet](#jugar-por-internet)).
 
 ### Primera vez
 
@@ -64,12 +64,12 @@ Para que arranque al iniciar sesión en Windows: `.\scripts\Servidor.ps1 service
 
 Muchos proveedores de internet usan **CGNAT**: el router no tiene IP pública propia, así que redirigir puertos no sirve. `Mostrar-Direccion.ps1` te dice si es tu caso. La solución es un túnel con **playit.gg**, que es gratis:
 
-1. Abre una terminal nueva y escribe `playit`. Se abre la ventana de playit.
-2. Inicia sesión o crea tu cuenta, y vincula el agente con el enlace que te muestra.
+1. Instala playit con el **instalador MSI oficial** de [playit.gg/download](https://playit.gg/download) (`playit-windows-x86_64-signed.msi`). Ese instalador deja un servicio de Windows (`playitd`) que mantiene el túnel. El paquete de winget solo trae la ventana, sin el servicio, y muestra *"The playit service isn't running"*.
+2. Abre **Playit.gg** desde el menú Inicio, inicia sesión o crea tu cuenta, y vincula el agente con el enlace que te muestra.
 3. En **Tunnels → Add tunnel**, elige **Minecraft Java**. Como destino local pon `127.0.0.1`, puerto `25565`.
 4. playit te da una dirección fija, como `algo.joinmc.link`. **Esa es la que les pasas a tus amigos.** No cambia aunque cambie tu IP.
 
-`Iniciar.ps1` abre playit solo si está instalado. Mientras el servidor y playit estén abiertos, tus amigos pueden entrar.
+El servicio de playit arranca solo con Windows; no hace falta dejar ninguna ventana abierta. `Iniciar.ps1` revisa que el túnel esté activo y, si falta vincular la cuenta, abre playit. Mientras el servidor esté encendido, tus amigos pueden entrar.
 
 Otras opciones:
 - **Tailscale:** cada amigo instala Tailscale y entra con la IP `100.x` de tu PC. El Horizon Launcher lo trae integrado en su página *Servers*.
